@@ -1,0 +1,14 @@
+# Question Register — after B001
+
+| Batch | ID | Topic | Subtopic | Difficulty | One-line summary | PDF filename |
+|---|---|---|---|---|---|---|
+| B001 | Q0001 | PCA | Feature scaling | Easy | Predict PC1 direction and variance share for unstandardized income (USD, sd 20,000) vs age (sd 12); effect of re-recording income in $1000s; when not to standardize | B001_2026-11-29.pdf |
+| B001 | Q0002 | SVM | Support vectors and the penalty C | Easy | Does the hard-margin SVM hyperplane change when a non-support vector vs a support vector is removed (can/must); effect of increasing C on margin width and number of margin points | B001_2026-11-29.pdf |
+| B001 | Q0003 | k-NN | Bias–variance, cost, dimensionality | Easy | k-NN: training error at k=1; bias/variance trend as k goes 1→n and prediction at k=n; brute-force query time/memory and a speed-up; why performance degrades as d grows | B001_2026-11-29.pdf |
+| B001 | Q0004 | PCA | Eigendecomposition and reconstruction (numerical) | Medium | Covariance [[5,2],[2,2]]: eigenpairs, PC1 variance fraction, PC1 score / rank-1 reconstruction / squared error for x=(3,−1), PCA-whitened coordinates of x | B001_2026-11-29.pdf |
+| B001 | Q0005 | SVM | Hard-margin primal and dual (numerical) | Medium | Hard-margin SVM on six given 2-D points (+: (3,1),(3,−1),(6,1); −: (1,0),(0,1),(0,−1)): find w, b, support vectors, margin width, all dual α_i with KKT checks, classify (2.5,5) | B001_2026-11-29.pdf |
+| B001 | Q0006 | Logistic Regression | Gradient, Hessian, separable data | Medium | Logistic-regression NLL: derive gradient and Hessian in matrix form, prove convexity; existence of MLE and behaviour of ‖w‖ under GD on strictly separable data, plus a fix | B001_2026-11-29.pdf |
+| B001 | Q0007 | Decision Trees | Split criteria (numerical) | Medium | Node 8+/8−, splits A (5+1−/3+7−) and B (6+2−/2+6−): compute Gini reduction, information gain, misclassification-error reduction; compare; why Gini/entropy preferred | B001_2026-11-29.pdf |
+| B001 | Q0008 | k-Means | Lloyd's algorithm and initialization | Medium | Lloyd's k-means (k=2) on {0,2,3,9,10,22} from inits (0,2) and (10,22): iterations and WCSS; find and justify the global optimum; why termination but no global guarantee; init strategy | B001_2026-11-29.pdf |
+| B001 | Q0009 | SVM | Soft-margin dual derivation and KKT | Hard | Derive soft-margin SVM dual from primal via Lagrangian; complementary slackness and margin position for α_i=0, 0<α_i<C, α_i=C; computing b; inner-product/kernel form of dual and decision function | B001_2026-11-29.pdf |
+| B001 | Q0010 | PCA | Variance maximization, reconstruction error, SVD | Hard | Prove max-variance direction is the top eigenvector of S with variance λ1; show mean reconstruction error = tr(S) − uᵀSu; express PCs, eigenvalues, scores via thin SVD of X; numerical reason to prefer SVD | B001_2026-11-29.pdf |

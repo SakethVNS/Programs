@@ -1,0 +1,271 @@
+% B001_source.tex -- AI/ML/DL Interview Workbook, Batch B001 (questions only)
+% Questions Q0001--Q0010. Compiles with pdfLaTeX (e.g. Overleaf) using standard packages only.
+\documentclass[11pt]{article}
+\usepackage[a4paper,portrait,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+
+% ---------- page style: footer "B001 -- p. n", nothing else ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\cfoot{B001 -- p.~\thepage}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+% ---------- question macros ----------
+% \qlabel{ID}{Topic}{Subtopic}{Difficulty}
+\newcommand{\qlabel}[4]{%
+  \noindent\textbf{#1}\enspace\textbar\enspace #2~\guilsinglright~#3\enspace\textbar\enspace #4\par\smallskip}
+\newenvironment{parts}%
+  {\begin{enumerate}\renewcommand{\labelenumi}{(\alph{enumi})}%
+   \setlength{\itemsep}{0.35em}\setlength{\topsep}{0.3em}}%
+  {\end{enumerate}}
+
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vw}{\mathbf{w}}
+\newcommand{\vu}{\mathbf{u}}
+\newcommand{\vy}{\mathbf{y}}
+\newcommand{\vp}{\mathbf{p}}
+
+\begin{document}
+
+% =====================================================================
+\qlabel{Q0001}{PCA}{Feature scaling}{Easy}
+
+A dataset contains $n$ samples of two features: $x_1$ = annual income in US dollars
+(sample standard deviation $\approx 20{,}000$) and $x_2$ = age in years (sample standard
+deviation $\approx 12$). The sample correlation between $x_1$ and $x_2$ is $0.3$. PCA is applied
+to the mean-centered but \emph{unstandardized} data.
+
+\begin{parts}
+  \item Approximately which direction in the $(x_1, x_2)$ plane does the first principal
+        component point along, and approximately what fraction of the total variance does it
+        explain? Justify.
+  \item Income is re-recorded in thousands of US dollars (everything else unchanged), and PCA
+        is rerun on the mean-centered, unstandardized data. Does the first principal direction
+        change? What does this imply about PCA?
+  \item Describe one practical situation in which you would deliberately \emph{not}
+        standardize the features before applying PCA.
+\end{parts}
+
+\clearpage
+% =====================================================================
+\qlabel{Q0002}{SVM}{Support vectors and the penalty $C$}{Easy}
+
+Consider a linear SVM for binary classification with labels $y_i \in \{-1,+1\}$ and decision
+function $f(\vx) = \vw^\top\vx + b$. In parts (a) and (b), a \emph{support vector} is a
+training point that lies exactly on the margin, i.e.\ $y_i(\vw^\top\vx_i + b) = 1$ at the
+optimum.
+
+\begin{parts}
+  \item A hard-margin SVM is trained on a linearly separable dataset. One training point that
+        is \emph{not} a support vector is removed, and the SVM is retrained on the remaining
+        points. Does the separating hyperplane change? Justify.
+  \item Instead, one support vector is removed and the SVM is retrained. Can the hyperplane
+        change? Must it change? Justify each answer.
+  \item For a soft-margin SVM with penalty parameter $C > 0$, describe how the margin width
+        and the number of training points that lie on or inside the margin (or are
+        misclassified) typically change as $C$ increases from very small to very large.
+        Relate this behavior to the bias--variance trade-off.
+\end{parts}
+
+\clearpage
+% =====================================================================
+\qlabel{Q0003}{k-NN}{Bias--variance, cost, dimensionality}{Easy}
+
+A $k$-nearest-neighbor ($k$-NN) classifier uses Euclidean distance and majority voting. It is
+trained on $n$ labeled points in $\mathbb{R}^d$, no two of which are identical. When a training
+point is classified, it is counted among its own neighbors. Assume voting ties do not occur.
+
+\begin{parts}
+  \item What is the training error for $k = 1$? Justify.
+  \item How do the bias and the variance of the classifier change as $k$ increases from $1$
+        to $n$? What does the classifier predict for any query point when $k = n$?
+  \item With a brute-force implementation, what is the time complexity of classifying one
+        query point, and how much memory is needed at prediction time, in terms of $n$, $d$
+        and $k$? Name one technique that reduces the query cost.
+  \item Explain why the performance of $k$-NN tends to degrade as $d$ grows while $n$ is held
+        fixed.
+\end{parts}
+
+\clearpage
+% =====================================================================
+\qlabel{Q0004}{PCA}{Eigendecomposition and reconstruction (numerical)}{Medium}
+
+A dataset of points in $\mathbb{R}^2$ has been mean-centered. Its sample covariance matrix is
+\[
+  \Sigma = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}.
+\]
+Choose the sign of each eigenvector so that its first component is positive.
+
+\begin{parts}
+  \item Find the eigenvalues and the unit-norm eigenvectors of $\Sigma$.
+  \item What fraction of the total variance is explained by the first principal component?
+  \item For the centered data point $\vx = (3,\,-1)^\top$, compute its score on the first
+        principal component, its rank-1 reconstruction $\hat{\vx}$ in the original
+        coordinates, and the squared reconstruction error $\lVert \vx - \hat{\vx} \rVert^2$.
+  \item Compute the PCA-whitened coordinates of $\vx$, i.e.\ its scores on both principal
+        components, each divided by the standard deviation of the data along that component.
+\end{parts}
+
+\clearpage
+% =====================================================================
+\qlabel{Q0005}{SVM}{Hard-margin primal and dual (numerical)}{Medium}
+
+A hard-margin linear SVM with decision function $f(\vx) = \vw^\top\vx + b$ is trained on six
+points in $\mathbb{R}^2$:
+\[
+  \text{Class } y = +1:\ (3,1),\ (3,-1),\ (6,1);
+  \qquad
+  \text{Class } y = -1:\ (1,0),\ (0,1),\ (0,-1).
+\]
+The solution is scaled so that $\min_i\, y_i(\vw^\top\vx_i + b) = 1$.
+
+\begin{parts}
+  \item Find $\vw$ and $b$ for the maximum-margin separating hyperplane, identify the support
+        vectors, and justify that this hyperplane has the maximum margin.
+  \item Compute the margin width, i.e.\ the distance between the hyperplanes $f(\vx) = +1$
+        and $f(\vx) = -1$.
+  \item Find the dual variables $\alpha_i$ for all six points. Verify that they satisfy dual
+        feasibility, the stationarity condition linking $\vw$ to the $\alpha_i$, and
+        complementary slackness.
+  \item Classify the new point $(2.5,\, 5)$.
+\end{parts}
+
+\clearpage
+% =====================================================================
+\qlabel{Q0006}{Logistic Regression}{Gradient, Hessian, separable data}{Medium}
+
+Binary logistic regression is fitted to data $\{(\vx_i, y_i)\}_{i=1}^{n}$ with
+$\vx_i \in \mathbb{R}^d$ and $y_i \in \{0,1\}$. The model is $p_i = \sigma(\vw^\top\vx_i)$,
+where $\sigma(z) = 1/(1+e^{-z})$ and the bias is absorbed into $\vw \in \mathbb{R}^d$. Let
+$X \in \mathbb{R}^{n\times d}$ have rows $\vx_i^\top$, and let $\vy, \vp \in \mathbb{R}^n$
+collect the $y_i$ and $p_i$. The negative log-likelihood is
+\[
+  L(\vw) = -\sum_{i=1}^{n} \Big[\, y_i \log p_i + (1-y_i)\log(1-p_i) \,\Big].
+\]
+
+\begin{parts}
+  \item Derive $\nabla_{\vw} L$ and write it in matrix form using $X$, $\vy$ and $\vp$.
+  \item Derive the Hessian $\nabla^2_{\vw} L$ in matrix form and prove that $L$ is convex in
+        $\vw$.
+  \item Suppose the training data are strictly linearly separable: some $\vw$ satisfies
+        $\vw^\top\vx_i > 0$ for every $i$ with $y_i = 1$ and $\vw^\top\vx_i < 0$ for every
+        $i$ with $y_i = 0$. Does a finite maximum-likelihood estimate exist? What happens to
+        $\lVert\vw\rVert$ during gradient descent? Propose one modification that yields a
+        finite solution.
+\end{parts}
+
+\clearpage
+% =====================================================================
+\qlabel{Q0007}{Decision Trees}{Split criteria (numerical)}{Medium}
+
+A node in a binary classification tree contains 16 training samples: 8 positive and 8
+negative. Two candidate splits are considered:
+
+\begin{center}
+\begin{tabular}{lcc}
+  & Left child & Right child \\[2pt]
+  Split A & 6 samples (5 positive, 1 negative) & 10 samples (3 positive, 7 negative) \\
+  Split B & 8 samples (6 positive, 2 negative) & 8 samples (2 positive, 6 negative)
+\end{tabular}
+\end{center}
+
+For every criterion below, the impurity after a split is the sample-weighted average of the
+two child impurities.
+
+\begin{parts}
+  \item Compute the reduction in Gini impurity for each split.
+  \item Compute the information gain (entropy measured in bits) for each split.
+  \item Compute the reduction in misclassification error for each split, where each child
+        predicts its majority class.
+  \item Which split does each criterion prefer? Using your results, explain why Gini
+        impurity or entropy is usually preferred over misclassification error when growing a
+        tree.
+\end{parts}
+
+If no calculator is available, use
+$\log_2 3 \approx 1.585$, $\log_2 5 \approx 2.322$, $\log_2 7 \approx 2.807$.
+
+\clearpage
+% =====================================================================
+\qlabel{Q0008}{k-Means}{Lloyd's algorithm and initialization}{Medium}
+
+Lloyd's algorithm for $k$-means with $k = 2$ and squared Euclidean distance is run on the
+one-dimensional dataset $\{0,\ 2,\ 3,\ 9,\ 10,\ 22\}$. Each iteration assigns every point to
+its nearest centroid and then recomputes each centroid as the mean of its assigned points; the
+algorithm stops when the assignments no longer change. WCSS denotes the within-cluster sum of
+squared distances of the points to their cluster centroids.
+
+\begin{parts}
+  \item Start from $\mu_1 = 0$, $\mu_2 = 2$. Show the assignments and centroids at each
+        iteration until convergence, and report the final clusters and the WCSS.
+  \item Repeat part (a) starting from $\mu_1 = 10$, $\mu_2 = 22$.
+  \item Find the partition of the dataset into two non-empty clusters that minimizes the
+        WCSS, and justify that it is optimal. Which of the two runs reached it?
+  \item Explain why Lloyd's algorithm always terminates after finitely many iterations but
+        need not reach the global minimum of the WCSS. Name one initialization strategy that
+        reduces this risk.
+\end{parts}
+
+\clearpage
+% =====================================================================
+\qlabel{Q0009}{SVM}{Soft-margin dual derivation and KKT}{Hard}
+
+Training data $\{(\vx_i, y_i)\}_{i=1}^{n}$ have $\vx_i \in \mathbb{R}^d$ and
+$y_i \in \{-1,+1\}$. The soft-margin linear SVM solves the primal problem
+\[
+  \min_{\vw,\, b,\, \boldsymbol{\xi}} \ \ \frac{1}{2}\lVert\vw\rVert^2 + C\sum_{i=1}^{n}\xi_i
+  \quad \text{subject to} \quad
+  y_i(\vw^\top\vx_i + b) \ge 1 - \xi_i, \quad \xi_i \ge 0, \quad i = 1,\dots,n,
+\]
+where $C > 0$. You may assume that strong duality holds.
+
+\begin{parts}
+  \item Write the Lagrangian, using multipliers $\alpha_i \ge 0$ for the margin constraints
+        and $\mu_i \ge 0$ for the constraints $\xi_i \ge 0$.
+  \item Derive the dual problem in terms of the $\alpha_i$ only, stating all constraints on
+        the $\alpha_i$. Express the optimal $\vw$ in terms of the optimal $\alpha_i$.
+  \item State the KKT complementary slackness conditions. Use them to characterize where a
+        training point lies relative to the margin when $\alpha_i = 0$, when
+        $0 < \alpha_i < C$, and when $\alpha_i = C$.
+  \item Explain how to compute $b$ from the optimal dual solution. Show that the dual
+        objective and the decision function depend on the training inputs only through inner
+        products $\vx_i^\top\vx_j$, and write the decision function for a kernel
+        $k(\cdot,\cdot)$.
+\end{parts}
+
+\clearpage
+% =====================================================================
+\qlabel{Q0010}{PCA}{Variance maximization, reconstruction error, SVD}{Hard}
+
+Let $\vx_1,\dots,\vx_n \in \mathbb{R}^d$ be mean-centered data, let $X \in \mathbb{R}^{n\times d}$
+be the data matrix with rows $\vx_i^\top$, and let $S = \frac{1}{n}X^\top X$ be the sample
+covariance matrix, with eigenvalues $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_d \ge 0$.
+
+\begin{parts}
+  \item Show that a unit vector $\vu$ maximizing the sample variance of the projections
+        $\vu^\top\vx_1,\dots,\vu^\top\vx_n$ must be an eigenvector of $S$, and that the
+        maximum variance equals $\lambda_1$.
+  \item For a unit vector $\vu$, let $\hat{\vx}_i = (\vu^\top\vx_i)\,\vu$. Show that
+        \[
+          \frac{1}{n}\sum_{i=1}^{n}\lVert \vx_i - \hat{\vx}_i \rVert^2
+          = \operatorname{tr}(S) - \vu^\top S\,\vu ,
+        \]
+        and conclude that minimizing the mean squared reconstruction error and maximizing the
+        projected variance select the same $\vu$.
+  \item Let $X = U D V^\top$ be the thin singular value decomposition of $X$, where
+        $D = \operatorname{diag}(s_1,\dots,s_r)$ with $s_1 \ge \dots \ge s_r > 0$ and
+        $r = \operatorname{rank}(X)$. Express the principal directions, the nonzero
+        eigenvalues $\lambda_j$, and the matrix of principal-component scores of all $n$
+        samples in terms of $U$, $D$ and $V$.
+  \item Give one numerical reason to compute PCA from the SVD of $X$ rather than by forming
+        $S$ explicitly and computing its eigendecomposition.
+\end{parts}
+
+\end{document}
